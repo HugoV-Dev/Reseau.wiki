@@ -1,5 +1,6 @@
-# CCNA
-Un résumé du cour de découverte des réseaux cisco
+# Liste des comptes rendu Réseaux
+
+## CCNA
 
 * [Chapitre 1 : Exploration du réseau](./Exploration-du-réseau.md) (sur Standard Notes)
 * [Chapitre 2 : Configuration d'un système d'exploitation](./Configuration-d'un-système-d'exploitation-réseau.md) (Sur Standard Notes)
