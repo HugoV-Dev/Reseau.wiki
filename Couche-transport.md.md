@@ -63,20 +63,18 @@ Chaque connexion TCP se déroule en 3 étapes :
 
 Ces connexions sont orchestrés par l'en tête de contrôle pouvant prendre comme valeurs :
 
-???????????????????????????????????????????????
-
 * **URG** Paquet urgent
-* **ACK** Accusé de récéption
+* **ACK** Accusé de réception
 * **PSH** Fonction push
-* **RST** Reinitialiser la connexion
-* **SYN** Syncronisation des numeros de séquence
-* **FIN** Abscence de données de l'expéditeur (fin de connexion)
+* **RST** Réinitialiser la connexion
+* **SYN** Synchronisation des numéros de séquence
+* **FIN** Absence de données de l'expéditeur (fin de connexion)
 
-Pour recoonstituer les données dans le bon ordre, un numéro permettant de les réordonnés est conclu lors de la connexion, ce numéro initial appelé ISN est un nombre aléatoire servant de base a toute la connexion.
+Pour reconstituer les données dans le bon ordre, un numéro permettant de les réordonnés est conclu lors de la connexion, ce numéro initial appelé ISN est un nombre aléatoire servant de base a toute la connexion.
 
-Pour eviter d'accuser la récéption de toute les segments, on met en place un taille de fenetre tant la taille maximale de données que peut recevoire le serveur sans avoir besoin d'un accusé de récéption. Rien n'empeche le erveur d'accuser la récéption avant.
+Pour éviter d'accuser la réception de tous les segments, on met en place une taille de fenêtre concernant la taille maximale de données que peut recevoir le serveur sans avoir besoin d'un accusé de réception. Rien n’empêche le serveur d'accuser la réception avant.
 
-Le protocole TCP inclue un système de gestion de l'encombrement du réseau permettant d'optimiser les transferts. Ainsi le client peut réduire le numbre d'octets avant l'accusé de reception pour fluidifier le réseau.
+Le protocole TCP inclue un système de gestion de l'encombrement du réseau permettant d'optimiser les transferts. Ainsi le client peut réduire le nombre d'octets avant l'accusé de réception pour fluidifier le réseau.
 
 > Exemples : Applications utilisant TCP
 > * HTTP
@@ -86,20 +84,20 @@ Le protocole TCP inclue un système de gestion de l'encombrement du réseau perm
 
 ## UDP
 
-Le protocole UDP est bien plus simple car il a vocation a etre rapide et doit réduire au minimum son ajout de données ou l'envoie de segments superflux. Ainsi l'en-tête UDP ne se compose que de 8 Octets comprenant :
+Le protocole UDP est bien plus simple car il a vocation a être rapide et doit réduire au minimum son ajout de données ou l'envoie de segments superflus. Ainsi l'en-tête UDP ne se compose que de 8 Octets comprenant :
 
 * **Port source et destination (32 bits)**
-* **Longeure de données (16 bits)**
-* **Somme de controle (16 bits)**
+* **Longueur de données (16 bits)**
+* **Somme de contrôle (16 bits)**
 
-Le protocole UDP malgré sa simplicité reste utile et plus ou moins fiable. En effet, si aucune reponse n'est recu durant un certain temps, les paquets envoyés au depart sont réenvoyés.
+Le protocole UDP malgré sa simplicité reste utile et plus ou moins fiable. En effet, si aucune réponse n'est reçu durant un certain temps, les paquets envoyés au départ sont ré-envoyés.
 
-Le protocole UDP ne fournis pas de sytstème permettant de réassembler les données, il sont simplement reassemblés dans l'ordre dans lequel ils sont arrivés. Dans le cadre de ce protocole les données sont séparés en **datagrammes**. Si l'ordre est important pour l'application, c'est a elle de les reordonner.
+Le protocole UDP ne fournis pas de système permettant de rassembler les données, il sont simplement ré-assemblés dans l'ordre dans lequel ils sont arrivés. Dans le cadre de ce protocole les données sont séparés en **datagrammes**. Si l'ordre est important pour l'application, c'est a elle de les réordonner.
 
-> Exmples : Applications utilisant UDP
+> Exemples : Applications utilisant UDP
 > * DHCP
 > * DNS
 > * SNMP
 > * TFTP
 > * VoIP
-> * Television sur IP
+> * Télévision IP
