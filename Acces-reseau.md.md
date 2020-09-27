@@ -154,66 +154,60 @@ La couche se divise en deux sous couches :
 * **Sous couche LLC (Logical Link Control)** Qui place les informations dans la trame final et indique le protocole utilisé pour la transmission
 * **Sous couche d’accès au support (MAC)** définis les processus pour accéder aux supports réseaux et gère les différentes technologies.
 
-????????????????????????
 
-La trame de la couche 2 est amené a changé des que la trame quitte un réseau spécifique au travers d'un routeur. 
+La trame de la couche 2 est amenée a changé des que la trame quitte un réseau spécifique au travers d'un routeur. 
 Il est aussi possible que les protocoles utilisés pour la transmission ne soit pas IP mais les données restent les mêmes. 
 Ainsi, la trame de la couche 2 est renouvelée à chaque tronçon de réseau qu'elle traverse. 
-Des qu'une trame arrive sur un appareil de couche 3, il désencapsule la trame de couche 2 puis la réencapsule selon le protocol utilisé pour trasmettre les données sur le tronçon suivant.
+Des qu'une trame arrive sur un appareil de couche 3, il désencapsule la trame de couche 2 puis la réencapsule selon le protocole utilisé pour transmettre les données sur le tronçon suivant.
 
 Ce sont L'IEE, l'UIT, l'ISO et l'ANSi qui norment les trames de couche 2.
 
 ## Topologies
 
-Pour accèder au réseau, la sous couche MAC (acces réseau) met en place des rêgles permettant a chacun d'envoyer et de recevoir des données sans collision. Ces regles dépendent de la topologie du réseau et du système de partage du spport physique.
+Pour accéder au réseau, la sous couche MAC (accès réseau) met en place des règles permettant a chacun d'envoyer et de recevoir des données sans collision. Ces règles dépendent de la topologie du réseau et du système de partage du support physique.
 
-La topologie d'un réseau est son organisation des périphériques qu'il contiens. On peut en différencier deux représentations :
+La topologie d'un réseau est son organisation des périphériques qu'il contient. On peut en différencier deux représentations :
 
-* **Topologie physique** montrant les relations physiques des péripheriques entre eux par des cables
-* **Topologie logique** montrant les relations entre les noeuds du réseau et la ménière par laquelle ils communiquent. On represente alors des connexion virtuelles entre les noeuds du réseau.
+* **Topologie physique** montrant les relations physiques des périphériques entre eux par des câbles
+* **Topologie logique** montrant les relations entre les nœuds du réseau et la manière par laquelle ils communiquent. On représente alors des connexion virtuelles entre les nœuds du réseau.
 
 ### Topologies WAN
 
-* **Poit à point** La topologie la plus simple composée d'une connexion permanente entre deux points; Le système n'ayant pas a verifier que l'hote recherché soit bien connecté, leprotocol de transmission peut etre tres simple
-* **Point à point logique** Sensiblement la même que le point a point physique sauf que la liaison n'est pas physique mais au travers d'un réseau, ce qui ne change pas la topologie car les deux machines sont spécifiquement connèctés entre elles
-* **Hub and Spoke** La version WAN de la topologie LAN en étoile. Un point central conncete un certain nombre de point périphériques.
-* **Maillée** Une topologie permettant une haute disponibilité mais impliquant que chacun des points 
-
-![Topologies WAN](img/topologiesWAN.png)
+* **Point à point** La topologie la plus simple composée d'une connexion permanente entre deux points; Le système n'ayant pas a vérifier que l'hôte recherché soit bien connecté.
+* **Point à point logique** Pareil que physique sauf que la liaison n'est pas physique mais au travers d'un réseau, ce qui ne change pas la topologie car les deux machines sont spécifiquement connectés entre elles.
+* **Hub and Spoke** La version WAN de la topologie LAN en étoile. Un point central connecte un certain nombre de point périphériques.
+* **Maillée** Une topologie permettant une haute disponibilité. 
 
 ### Topologies LAN
 
-* **Étoile** Chacue périphérique final est relié à un périphérique intermedietre central; Cette topologie présente une facilité de mise en place et d'evolution; elle est donc tres utilisée
-* **Étoile étendue** Dans un système étendue, les périphériques intermédières sont reliés entre eux et constituent chacun un point centrale d'un ensemble en étoile
-* **Bus** Une topologie ou tout les périphériques sont relés entre eux dans une chaine qui se termine sur des bouchons de terminaison; Les commutateurs ne sont, ici, pas nécéssaires; La topologie en bus etait tres utilisée il y a quelques années pour leur facilité d'installation et d'utilisation
-* **Anneau** Chacun des hotes est relié a son voisin, ce qui forme un anneau et ainsi n'on pas besoin d'être terminés; cette topologie est utilisée dans les réseau FDDI (Fiber Distribued Data Interface) et Token Ring.
+* **Étoile** Chaque périphérique final est relié à un périphérique intermédiaire central; Cette topologie présente une facilité de mise en place et d’évolution; elle est donc très utilisée
+* **Étoile étendue** Dans un système étendue, les périphériques intermédiaires sont reliés entre eux et constituent chacun un point centrale d'un ensemble en étoile
+* **Bus** Une topologie ou tout les périphériques sont reliés entre eux dans une chaîne qui se termine sur des bouchons de terminaison; Les commutateurs ne sont, ici, pas nécessaires; Très utilisée il y a quelques années pour leur facilité d'installation et d'utilisation.
+* **Anneau** Chacun des hôtes est relié a son voisin, ce qui forme un anneau et ainsi n'on pas besoin d'être terminés; cette topologie est utilisée dans les réseau FDDI (Fiber Distribued Data Interface) et Token Ring.
 
-![Topologies LAN](img/topologiesLAN.png)
 
 Dans chaque réseau la communication peut se faire selon deux types d'organisation : 
 
-* **Communication en mode Semi-Duplex** Utilisé sur les anciens réseaux et les réseaux sans fil, les hotes peuvent communiquer dans les deux sens mais pas en simultané
-* **Communication en mode Duplex Integral** Les deux périphériques peuvent converser dans les deux sans simultanement en prenant en compte qu'ils ont toujours l'autorisation de communiquer
+* **Communication en mode Semi-Duplex** Utilisée sur les anciens réseaux et les réseaux sans fil, les hôtes peuvent communiquer dans les deux sens mais pas en simultané
+* **Communication en mode Duplex Integral** Les deux périphériques peuvent converser dans les deux sans simultanément en prenant en compte qu'ils ont toujours l'autorisation de communiquer
 
-Chacun des hotes doit ensuitAccès avec gestion des conflits Accès avec gestion des conflits e savoir quand il peut envoyer des données su rle réseau car une seul trame peut circuler a la fois sur un même réseau. On peut alors mettre en place un **Acces controlé** ou chacun des hotes emet quand c'est son tour. Ce type d'echange etait utilisé dans les réseau token rings mais est peu éfficace. On peut alors utiliser une système de **gestion des conflits** autorisant tout les hotes a emettre a tout moment mais prends des mesure pour éviter les colisisions comme dans le protocol ethernet.
+Chacun des hôtes doit avoir un accès avec gestion des conflits et savoir quand il peut envoyer des données sur le réseau car une seul trame peut circuler a la fois sur un même réseau. On peut alors mettre en place un **Acces controlé** ou chacun des hôtes émet quand c'est son tour. Ce type d’échange était utilisé dans les réseau token rings mais est peu efficace. On peut alors utiliser une système de **gestion des conflits** autorisant tout les hôtes a émettre a tout moment mais prends des mesure pour éviter les collisions comme dans le protocole ethernet.
 
-Sur un réseau semi-duplex, on met en place un système de gestion des conflits *CSMA/CD*. dans ce système, chaque carte réseau vérifie avant chaque émission qu'aucune émission n'est deja en cours. L'emission commence sensuite. Comme l'adresse de destination est spécifiée, toutes la mcachines ne possèdant pas cette adresse ne prennent pas en compte la trame. Si une collision viens a se produir, les carte réseau la détecte et envoie un signal avertissant qu'il faut renouveler l'envoie. Une alternative est le système *CSMA/CA* dans lequel, chacun des hotes essayent d'eviter la colision en estimant le temps requis pour transmettre les données. 
+Sur un réseau semi-duplex, on met en place un système de gestion des conflits *CSMA/CD*. dans ce système, chaque carte réseau vérifie avant chaque émission qu'aucune émission n'est déjà en cours. L’émission commence ensuite. Comme l'adresse de destination est spécifiée, toutes les machines ne possédant pas cette adresse ne prennent pas en compte la trame. Si une collision viens a se produire, les cartes réseaux la détecte et envoie un signal avertissant qu'il faut renouveler l'envoie. Une alternative est le système *CSMA/CA* dans lequel, chacun des hôtes essayent d’éviter la collision en estimant le temps requis pour transmettre les données. 
 
 ## Trame
 
-La couche liaison de données encapsule les données précédemment encapsulés par les autres couches dans une trame composé d'en-têtes, des données et d'une queue de bande. Tout les protocoles de cette couche suivent ce système, seul diffère la taille de ces éléments en fonction de l'environnement. En effet, plus des informations sont successible d'être perdues plus il faut d'informations pour les reconstituer et ainsi de plus grands en-têtes et donc un débit moins important.
+La couche liaison de données encapsule les données précédemment encapsulés par les autres couches dans une trame composé d'en-têtes, des données et d'une queue de bande. Tout les protocoles de cette couche suivent ce système, seul  la taille de ces éléments change en fonction de l'environnement. En effet, plus des informations sont successible d'être perdues plus il faut d'informations pour les reconstituer et ainsi de plus grands en-têtes et donc un débit moins important.
 
-L'encapsulation des données par la couche 2 s'appelle le *verouillage de la trame*. Cette trame contiens diverses informations comme montré dans la figure suivante.
+L'encapsulation des données par la couche 2 s'appelle le *verrouillage de la trame*. Cette trame contiens diverses informations. 
 
-![Verouillage de la trame](img/verrtrame.png)
+* **Indication de début et de fin** Elles permettent d'identifier le début et la fin de la trame. Tant que la fin n'est pas atteinte, le destinataire attends d'autres données.
+* **Adressage** Le nœud source et de destination
+* **Type** Le protocole de couche 3 utilisé dans les données
+* **Contrôle** Une zone prévue pour vérifier la qualité du service de réseau et utilisé pour donner la priorité a certains messages
+* **Détection des erreurs** un champ permettant de vérifier qu’aucune erreur n'est survenue
 
-* **Indication de début et de fin** Elles permettent d'identifier le début et la fin de la trame. Tant que la fin n'est pas atteinte, le déstinataire attends d'autres données.
-* **Adressage** Le noeud source et de destination
-* **Type** Le protocol de couche 3 utilisé dans les données
-* **Contrôle** Une zone prévue pour vérifier la qualité du service de réseau et utilisé pour donner la priorité a certains méssages
-* **Detection des érreurs** un champ permettant de verifier qu'uncune érreur n'est survenue
-
-Les Trames diffère selon le protocole de couche 2 utilisé en fonction de l'emplacement du réseau et de son étendue. Ainsi on peut retrouver :
+Les Trames diffèrent selon le protocole de couche 2 utilisé en fonction de l'emplacement du réseau et de son étendue. Ainsi on peut retrouver :
 
 * Ethernet
 * 802.11 sans fil
